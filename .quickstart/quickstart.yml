@@ -43,9 +43,11 @@ public_models: [
 ]
 
 supported_vars:
+  # Quickstart keeps the old variable name so existing pass-through configurations set in the UI aren't lost.
+  # The package reads iterable_event_webhook_pass_through_columns first and falls back to this variable.
   iterable_event_extension_pass_through_columns:
     type: dictionary
-    description: "Additional `EVENT_WEBHOOK` (or `EVENT_EXTENSION`) fields to include in `iterable__events`"
+    description: "Additional `EVENT_WEBHOOK` (previously `EVENT_EXTENSION`) fields to include in `iterable__events`.
     display_name: "Additional Event Webhook Columns"
 
   iterable_journey_pass_through_columns:
