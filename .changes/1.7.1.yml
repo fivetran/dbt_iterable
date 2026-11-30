@@ -13,9 +13,10 @@ schema_data_changes:
       on November 30, 2026. The schema is the same; only the table name changes. `EVENT_EXTENSION`
       stops updating on that date, and its existing data stays in your destination.
       If your connection doesn't sync `EVENT_WEBHOOK` yet, set `iterable__using_event_webhook`
-      to `false` to keep reading from `EVENT_EXTENSION`. The staging models keep their names
-      for now. We plan to rename `stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`
-      to `stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp` in a future release.
+      to `false` to keep reading from `EVENT_EXTENSION`. The staging models keep their
+      names for now. We plan to rename `stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`
+      to `stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp` in a
+      future release.
   - models:
     - '`iterable__events`'
     - '`iterable__users`'
