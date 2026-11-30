@@ -60,12 +60,90 @@ seeds:
         _fivetran_synced: timestamp
     event_extension_data:
       +column_types:
-        payload: "{{ 'varchar(100)'  if target.type in ('redshift', 'postgres') else 'string'}}"
+        _fivetran_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
         _fivetran_synced: timestamp
+        app_already_running: boolean
+        badge: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        catalog_collection_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        catalog_lookup_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        canonical_url_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        content_available: boolean
+        content_id: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        device: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        email_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        email_subject: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        experiment_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        from_phone_number_id: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        from_smssender_id: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        link_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        link_url: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        locale: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        payload: "{{ 'varchar(100)'  if target.type in ('redshift', 'postgres') else 'string'}}"
+        platform_endpoint: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        push_message: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        region: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        sms_message: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        to_phone_number: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        url: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        workflow_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        workflow_name: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        city: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        clicked_url: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        country: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        error_code: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        expires_at: timestamp
+        from_phone_number: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        in_app_body: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        is_sms_estimation: boolean
+        labels: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        message_status: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        mms_send_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        reason: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        sms_send_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        _fivetran_user_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
     event_webhook_data:
       +column_types:
-        payload: "{{ 'varchar(100)'  if target.type in ('redshift', 'postgres') else 'string'}}"
+        _fivetran_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
         _fivetran_synced: timestamp
+        app_already_running: boolean
+        badge: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        catalog_collection_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        catalog_lookup_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        canonical_url_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        content_available: boolean
+        content_id: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        device: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        email_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        email_subject: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        experiment_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        from_phone_number_id: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        from_smssender_id: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        link_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        link_url: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        locale: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        payload: "{{ 'varchar(100)'  if target.type in ('redshift', 'postgres') else 'string'}}"
+        platform_endpoint: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        push_message: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        region: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        sms_message: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        to_phone_number: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        url: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        workflow_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        workflow_name: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        city: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        clicked_url: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        country: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        error_code: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        expires_at: timestamp
+        from_phone_number: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        in_app_body: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        is_sms_estimation: boolean
+        labels: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        message_status: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        mms_send_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        reason: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
+        sms_send_count: "{{ 'numeric' if target.type == 'bigquery' else 'decimal(28,6)' }}"
+        _fivetran_user_id: "{{ 'varchar(256)' if target.type in ('redshift', 'postgres') else 'string' }}"
     journey_data:
       +column_types:
         id: "{%- if target.type == 'bigquery' -%} INT64 {%- else -%} bigint {%- endif -%}"
