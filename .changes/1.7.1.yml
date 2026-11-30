@@ -49,4 +49,4 @@ new_features:
   description: Replaces `iterable_event_extension_pass_through_columns` for bringing additional event property fields into `iterable__events`. It applies to whichever table the package reads.
   details:
   - '`iterable_event_extension_pass_through_columns` still works when `iterable_event_webhook_pass_through_columns` isn''t set, so you don''t need to change your configuration.'
-  - Quickstart keeps the existing variable, so your pass-through settings in the Fivetran UI stay the same.
+  - Quickstart now uses `iterable_event_webhook_pass_through_columns`.
