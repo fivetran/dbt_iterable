@@ -15,7 +15,7 @@ models:
     staging:
       +materialized: table
       +schema: stg_iterable
-      stg_iterable__event_webhook:
+      stg_iterable__event_extension:
         +materialized: view
       stg_iterable__event:
         +materialized: view

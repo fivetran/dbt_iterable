@@ -3,22 +3,19 @@ pr_number: 95
 schema_data_changes:
   entries:
   - models:
-    - '`stg_iterable__event_webhook`'
-    - '`stg_iterable__event_webhook_tmp`'
-    change_type: Changed model name and source table
-    old: '`stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`,
-      which read from `EVENT_EXTENSION`'
-    new: '`stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp`, which
-      read from `EVENT_WEBHOOK` by default'
-    is_breaking: true
-    notes: Renames the staging models to match the new source table. The old `stg_iterable__event_extension`
-      and `stg_iterable__event_extension_tmp` objects stay in your warehouse but stop
-      updating. Update any references to them, and drop them when you no longer need
-      them. Fivetran replaces the `EVENT_EXTENSION` source table with `EVENT_WEBHOOK`
+    - '`stg_iterable__event_extension`'
+    - '`stg_iterable__event_extension_tmp`'
+    change_type: Changed source table
+    old: Reads from the `EVENT_EXTENSION` source table
+    new: Reads from the `EVENT_WEBHOOK` source table by default
+    is_breaking: false
+    notes: Fivetran replaces the `EVENT_EXTENSION` source table with `EVENT_WEBHOOK`
       on November 30, 2026. The schema is the same; only the table name changes. `EVENT_EXTENSION`
       stops updating on that date, and its existing data stays in your destination.
       If your connection doesn't sync `EVENT_WEBHOOK` yet, set `iterable__using_event_webhook`
-      to `false` to keep reading from `EVENT_EXTENSION`.
+      to `false` to keep reading from `EVENT_EXTENSION`. The staging models keep their names
+      for now. We plan to rename `stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`
+      to `stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp` in a future release.
   - models:
     - '`iterable__events`'
     - '`iterable__users`'
@@ -27,7 +24,7 @@ schema_data_changes:
     - '`iterable__list_user_history`'
     - '`iterable__user_unsubscriptions`'
     - '`stg_iterable__event`'
-    - '`stg_iterable__event_webhook`'
+    - '`stg_iterable__event_extension`'
     - '`stg_iterable__user_history`'
     - '`stg_iterable__list_user`'
     - '`stg_iterable__user_unsubscribed_channel`'
@@ -35,7 +32,7 @@ schema_data_changes:
     change_type: Changed field
     old: Existing `_fivetran_id` values
     new: New `_fivetran_id` values
-    is_breaking: true
+    is_breaking: false
     notes: On November 30, 2026, Fivetran replaces the `EVENT`, `USER_HISTORY`, `USER_DEVICE`,
       `USER_UNSUBSCRIBED_CHANNEL`, `USER_UNSUBSCRIBED_MESSAGE_TYPE`, `LIST_USER`,
       and `LIST_USER_HISTORY` source tables with new versions that have different
