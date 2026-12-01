@@ -3,7 +3,7 @@ with user_campaign as (
     from {{ ref('iterable__user_campaign') }}
 
 ), campaign_user_event_metrics as (
-{%- set using_event_extension = var('iterable__using_event_extension', True) %}
+{%- set using_event_webhook = (var('iterable__using_event_extension', True) or var('iterable__using_event_webhook', True)) %}
 {%- set user_campaign_columns = adapter.get_columns_in_relation(ref('iterable__user_campaign')) %}
 {%- set non_agg_columns = ['source_relation', 'unique_user_key', 'user_id', '_fivetran_user_id', 
     'user_email', 'user_full_name', 'campaign_id', 'campaign_name', 'recurring_campaign_id', 
@@ -15,7 +15,7 @@ with user_campaign as (
         source_relation,
         campaign_id,
         template_id
-        {{ ", experiment_id" if using_event_extension }}
+        {{ ", experiment_id" if using_event_webhook }}
         , count(distinct unique_user_key) as count_unique_users
         {% for col in user_campaign_columns if col.name|lower not in non_agg_columns %}
             , sum({{ col.name }}) as {{ col.name }}
@@ -24,7 +24,7 @@ with user_campaign as (
         
     from user_campaign
     
-    {{ dbt_utils.group_by(n=4 if using_event_extension else 3) }}
+    {{ dbt_utils.group_by(n=4 if using_event_webhook else 3) }}
 )
 
 select *

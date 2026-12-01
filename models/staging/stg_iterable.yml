@@ -202,7 +202,7 @@ models:
       - name: _fivetran_synced
         description: "{{ doc('_fivetran_synced') }}"
   
-  - name: stg_iterable__event_extension
+  - name: stg_iterable__event_webhook
     description: Table containing addition properties from the event table.
     data_tests:
       - dbt_utils.unique_combination_of_columns:

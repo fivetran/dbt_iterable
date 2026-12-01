@@ -1,3 +1,22 @@
+# dbt_iterable v1.8.0
+
+[PR #95](https://github.com/fivetran/dbt_iterable/pull/95) includes the following updates:
+
+## Schema/Data Change (--full-refresh required after upgrading)
+**2 total changes • 2 possible breaking changes**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| `stg_iterable__event_webhook`<br>`stg_iterable__event_webhook_tmp`<br>(Breaking) | Changed model name and source table | `stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`, which read from `EVENT_EXTENSION` | `stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp`, which read from `EVENT_WEBHOOK` by default | Renames the staging models to match the new source table. The old `stg_iterable__event_extension` and `stg_iterable__event_extension_tmp` objects stay in your warehouse but stop updating. Update any references to them, and drop them when you no longer need them. Fivetran replaces the `EVENT_EXTENSION` source table with `EVENT_WEBHOOK` on November 30, 2026. The schema is the same; only the table name changes. `EVENT_EXTENSION` stops updating on that date, and its existing data stays in your destination. If your connection doesn't sync `EVENT_WEBHOOK` yet, set `iterable__using_event_webhook` to `false` to keep reading from `EVENT_EXTENSION`. |
+| `iterable__events`<br>`iterable__users`<br>`iterable__user_campaign`<br>`iterable__campaigns`<br>`iterable__list_user_history`<br>`iterable__user_unsubscriptions`<br>`stg_iterable__event`<br>`stg_iterable__event_webhook`<br>`stg_iterable__user_history`<br>`stg_iterable__list_user`<br>`stg_iterable__user_unsubscribed_channel`<br>`stg_iterable__user_unsub_message_type`<br>(Breaking) | Changed field | Existing `_fivetran_id` values | New `_fivetran_id` values | On November 30, 2026, Fivetran replaces the `EVENT`, `USER_HISTORY`, `USER_DEVICE`, `USER_UNSUBSCRIBED_CHANNEL`, `USER_UNSUBSCRIBED_MESSAGE_TYPE`, `LIST_USER`, and `LIST_USER_HISTORY` source tables with new versions that have different `_fivetran_id` values. This is a connector change, not a package change. Fields built from `_fivetran_id`, such as `event_id`, `unique_event_id`, `_fivetran_user_id`, `unique_user_key`, and the surrogate keys built from them, have new values after the connector change. If you store or join on these values outside the package, update those references. |
+
+## Feature Update
+- **Adds the `iterable__using_event_webhook` variable**: Controls whether the package reads event properties from `EVENT_WEBHOOK` or `EVENT_EXTENSION`. The default is `true`, which reads from `EVENT_WEBHOOK`. Set it to `false` to read from `EVENT_EXTENSION` instead. Dynamically enabled in Quickstart.
+  - To turn off event properties, you now need to set both `iterable__using_event_extension` and `iterable__using_event_webhook` to `false`. Setting only `iterable__using_event_extension` to `false` no longer turns them off.
+- **Adds the `iterable_event_webhook_pass_through_columns` variable**: Replaces `iterable_event_extension_pass_through_columns` for bringing additional event property fields into `iterable__events`. It applies to whichever table the package reads.
+  - `iterable_event_extension_pass_through_columns` still works when `iterable_event_webhook_pass_through_columns` isn't set, so you don't need to change your configuration.
+  - Quickstart now uses `iterable_event_webhook_pass_through_columns`.
+
 # dbt_iterable v1.7.0
 
 [PR #94](https://github.com/fivetran/dbt_iterable/pull/94) includes the following updates:

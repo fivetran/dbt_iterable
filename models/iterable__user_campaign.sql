@@ -1,4 +1,4 @@
-{% set using_event_extension = var('iterable__using_event_extension', True) %}
+{% set using_event_webhook = (var('iterable__using_event_extension', True) or var('iterable__using_event_webhook', True)) %}
 
 with events as (
 
@@ -17,7 +17,7 @@ with events as (
         user_id,
         campaign_id,
 
-        {{ "experiment_id," if using_event_extension }}
+        {{ "experiment_id," if using_event_webhook }}
 
         email as user_email,
         user_full_name,
@@ -43,12 +43,12 @@ with events as (
 
     from events
 
-    {{ dbt_utils.group_by(n=13 if using_event_extension else 12 ) }}
+    {{ dbt_utils.group_by(n=13 if using_event_webhook else 12 ) }}
 
 ), add_surrogate_key as (
 
     {% set surrogate_key_fields = ['source_relation', 'unique_user_key', 'campaign_id'] %}
-    {% do surrogate_key_fields.append('experiment_id') if var('iterable__using_event_extension', True) %}
+    {% do surrogate_key_fields.append('experiment_id') if (var('iterable__using_event_extension', True) or var('iterable__using_event_webhook', True)) %}
 
     select 
         *,

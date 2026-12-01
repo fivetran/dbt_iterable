@@ -134,9 +134,126 @@ sources:
       
       - name: event_extension
         identifier: "{{ var('iterable_event_extension_identifier', 'event_extension')}}"
-        description: Table containing additional properties from the event table.
+        description: Table containing additional properties from the event table. Replaced by `event_webhook` on November 30, 2026. The package reads this table only when `iterable__using_event_webhook` is false.
         config:
-          enabled: "{{ var('iterable__using_event_extension', true) and var('iterable_sources', []) == [] }}"
+          enabled: "{{ var('iterable__using_event_extension', true) and not var('iterable__using_event_webhook', true) and var('iterable_sources', []) == [] }}"
+        columns:
+          - name: _fivetran_id
+            description: A Fivetran-created unique identifier derived from hashing campaign_id, created_at, and event_name. 
+          - name: app_already_running
+            description: Boolean indicating if the app is currently running or not
+          - name: badge
+            description: Badge associated with the event
+          - name: canonical_url_id
+            description: Reference to the url associated with the event
+          - name: content_available
+            description: Content available from the event
+          - name: content_id
+            description: Reference to the content associated with the event
+          - name: deeplink_android
+            description: Deeplink associated with the event from an android device
+          - name: deeplink_ios
+            description: Deeplink associated with the event from an ios device
+          - name: device
+            description: The device associated with the event
+          - name: email_id
+            description: Reference to the email associated with the event
+          - name: email_subject
+            description: Subject of the email associated with the event
+          - name: experiment_id
+            description: Reference to the experiment used if the event is an experiment
+          - name: from_phone_number_id
+            description: Reference to the phone number which the event is from
+          - name: from_smssender_id
+            description: Reference to the sms sender which the event is from
+          - name: image_url
+            description: Image url of the event
+          - name: is_ghost_push
+            description: Boolean indicating if the event is a result of a ghost push
+          - name: link_id
+            description: Reference to the link associated with the event
+          - name: link_url
+            description: Url of the link associated with the event
+          - name: locale
+            description: Locale associated with the event
+          - name: payload
+            description: Payload resulted from the event
+          - name: platform_endpoint
+            description: The specific platform endpoint of the event
+          - name: push_message
+            description: Boolean indicating if the event is a push message
+          - name: region
+            description: Region of the event
+          - name: sms_message
+            description: Boolean indicating if the event is an sms message
+          - name: sms_provider_response_code
+            description: sms provider response code from the event
+          - name: sms_provider_response_message
+            description: sms provider response message from the event
+          - name: sms_provider_response_more_info
+            description: sms provider response addition info from the event
+          - name: sms_provider_response_status
+            description: Status of the sms provider response from the event
+          - name: sound
+            description: Boolean indicating if a sound was used with the event
+          - name: to_phone_number
+            description: To phone number associated with the event
+          - name: url
+            description: Url associated with the event
+          - name: workflow_id
+            description: Reference to the workflow which the event originated
+          - name: workflow_name
+            description: Name of the workflow which the event originated
+          - name: catalog_collection_count 
+            description: The count of products or items collected in a catalog associated with the event.
+          - name: catalog_lookup_count 
+            description: The count of times a catalog was looked up or queried during the event.
+          - name: city 
+            description: The city associated with the event, which could be the location of the recipient.
+          - name: clicked_url 
+            description: The URL that was clicked by the recipient in response to the marketing message.
+          - name: country 
+            description: The country associated with the event, which could be the location of the recipient.
+          - name: error_code 
+            description: The error code or message indicating any issues or errors encountered during the event.
+          - name: expires_at 
+            description: The date and time when the event or message is set to expire or become invalid.
+          - name: from_phone_number 
+            description: The phone number from which the SMS message was sent.
+          - name: in_app_body 
+            description: The content or body of an in-app message that was sent as part of the event.
+          - name: is_sms_estimation 
+            description: A boolean indicating whether the SMS message is an estimation or not.
+          - name: labels 
+            description: Any labels or tags associated with the event, which can be used for categorization or organization.
+          - name: message_context 
+            description: Additional contextual information related to the marketing message or event.
+          - name: message_status 
+            description: The status of the marketing message, such as sent, delivered, opened, etc.
+          - name: mms_send_count 
+            description: The count of multimedia messages (MMS) sent as part of the event.
+          - name: product_recommendation_count 
+            description: The count of product recommendations included in the message.
+          - name: proxy_source 
+            description: Information about the source or proxy used for sending the message.
+          - name: reason 
+            description: The reason or cause associated with a specific event or action.
+          - name: sms_send_count 
+            description: The count of SMS messages sent as part of the event.
+          - name: web_push_body 
+            description: The content or body of a web push notification sent as part of the event.
+          - name: web_push_click_action 
+            description: The action triggered when a recipient clicks a web push notification.
+          - name: web_push_icon 
+            description: The icon or image associated with the web push notification.
+          - name: web_push_message 
+            description: The message or notification sent to web users as part of the event.
+
+      - name: event_webhook
+        identifier: "{{ var('iterable_event_webhook_identifier', 'event_webhook')}}"
+        description: Table containing additional properties from the event table. Replaces `event_extension` on November 30, 2026, with the same schema.
+        config:
+          enabled: "{{ var('iterable__using_event_webhook', true) and var('iterable_sources', []) == [] }}"
         columns:
           - name: _fivetran_id
             description: A Fivetran-created unique identifier derived from hashing campaign_id, created_at, and event_name. 

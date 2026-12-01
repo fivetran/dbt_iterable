@@ -1,4 +1,4 @@
-{% macro get_event_extension_columns() %}
+{% macro get_event_webhook_columns() %}
 
 {% set columns = [
     {"name": "_fivetran_id", "datatype": dbt.type_string()},
@@ -44,7 +44,7 @@
     {"name": "_fivetran_user_id", "datatype": dbt.type_string()}
 ] %}
 
-{{ fivetran_utils.add_pass_through_columns(columns, var('iterable_event_extension_pass_through_columns')) }}
+{{ fivetran_utils.add_pass_through_columns(columns, var('iterable_event_webhook_pass_through_columns', var('iterable_event_extension_pass_through_columns'))) }}
 
 {{ return(columns) }}
 

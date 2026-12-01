@@ -1,9 +1,11 @@
-{{ config(enabled=var('iterable__using_event_extension', True)) }}
+{{ config(enabled=(var('iterable__using_event_extension', True) or var('iterable__using_event_webhook', True))) }}
+{# iterable_event_webhook_pass_through_columns replaces iterable_event_extension_pass_through_columns. The old variable still works when the new one isn't set. #}
+{%- set pass_through_var = 'iterable_event_webhook_pass_through_columns' if var('iterable_event_webhook_pass_through_columns', none) is not none else 'iterable_event_extension_pass_through_columns' %}
 
 with base as (
 
     select * 
-    from {{ ref('stg_iterable__event_extension_tmp') }}
+    from {{ ref('stg_iterable__event_webhook_tmp') }}
 
 ),
 
@@ -18,8 +20,8 @@ fields as (
         */
         {{
             fivetran_utils.fill_staging_columns(
-                source_columns=adapter.get_columns_in_relation(ref('stg_iterable__event_extension_tmp')),
-                staging_columns=get_event_extension_columns()
+                source_columns=adapter.get_columns_in_relation(ref('stg_iterable__event_webhook_tmp')),
+                staging_columns=get_event_webhook_columns()
             )
         }}
         {{ fivetran_utils.apply_source_relation(package_name='iterable') }}
@@ -74,7 +76,7 @@ final as (
         cast(_fivetran_user_id as {{ dbt.type_string() }} ) as _fivetran_user_id
 
         --The below script allows for pass through columns.
-        {{ fivetran_utils.fill_pass_through_columns('iterable_event_extension_pass_through_columns') }}
+        {{ fivetran_utils.fill_pass_through_columns(pass_through_var) }}
 
     from fields
 )

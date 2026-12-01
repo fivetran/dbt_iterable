@@ -8,7 +8,7 @@
     ) 
 }}
 
-{% set using_event_extension = var('iterable__using_event_extension', True) %}
+{% set using_event_webhook = (var('iterable__using_event_extension', True) or var('iterable__using_event_webhook', True)) %}
 
 with events as (
 
@@ -28,11 +28,11 @@ with events as (
     from {{ ref('int_iterable__recurring_campaigns') }}
 
 
-{% if using_event_extension %}
-), event_extension as (
+{% if using_event_webhook %}
+), event_webhook as (
 
     select *
-    from {{ ref('stg_iterable__event_extension') }}
+    from {{ ref('stg_iterable__event_webhook') }}
 {% endif %}
 
 ), users as (
@@ -69,9 +69,9 @@ with events as (
         message_type_channel.channel_name,
         message_type_channel.channel_type
 
-        {% if using_event_extension %}
+        {% if using_event_webhook %}
         {% set exclude_fields = ["source_relation", "unique_user_key","_fivetran_user_id","event_id", "content_id", "_fivetran_synced", "unique_event_id"] %}
-        , {{ dbt_utils.star(from=ref('stg_iterable__event_extension'), except=exclude_fields, relation_alias="event_extension") }}
+        , {{ dbt_utils.star(from=ref('stg_iterable__event_webhook'), except=exclude_fields, relation_alias="event_webhook") }}
         {% endif %}
 
         ,
@@ -81,10 +81,10 @@ with events as (
         
     from events
 
-    {% if using_event_extension %}
-    left join event_extension
-        on events.unique_event_id = event_extension.unique_event_id
-        and events.source_relation = event_extension.source_relation
+    {% if using_event_webhook %}
+    left join event_webhook
+        on events.unique_event_id = event_webhook.unique_event_id
+        and events.source_relation = event_webhook.source_relation
     {% endif %}
 
     left join campaign

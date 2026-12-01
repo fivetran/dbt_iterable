@@ -32,7 +32,7 @@ test_scenarios:
   - name: "passthrough columns"
     vars:
       iterable_user_history_pass_through_columns: '[{"name": "phone_number_updated_at"}]'
-      iterable_event_extension_pass_through_columns: '[{"name": "web_push_message"}]'
+      iterable_event_webhook_pass_through_columns: '[{"name": "web_push_message"}]'
       iterable_journey_pass_through_columns: '[{"name": "draft_name"}]'
     include_incremental: false
 
@@ -42,11 +42,19 @@ test_scenarios:
       iterable__using_user_unsubscribed_message_type_history: false
       iterable__using_campaign_suppression_list_history: false
       iterable__using_event_extension: false
+      iterable__using_event_webhook: false
       iterable__using_journey: false
     include_incremental: true
+
+  - name: "legacy event_extension"
+    vars:
+      iterable_event_extension_pass_through_columns: '[{"name": "web_push_message"}]'
+      iterable__using_event_webhook: false
+    include_incremental: false
 
   - name: "MDLS"
     vars:
       fivetran_using_source_casing: true
+      iterable_event_extension_pass_through_columns: '[{"name": "web_push_message"}]'
     include_incremental: false
     include_dbt_seed: true
