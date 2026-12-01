@@ -32,7 +32,7 @@ with events as (
 ), event_webhook as (
 
     select *
-    from {{ ref('stg_iterable__event_extension') }}
+    from {{ ref('stg_iterable__event_webhook') }}
 {% endif %}
 
 ), users as (
@@ -71,7 +71,7 @@ with events as (
 
         {% if using_event_webhook %}
         {% set exclude_fields = ["source_relation", "unique_user_key","_fivetran_user_id","event_id", "content_id", "_fivetran_synced", "unique_event_id"] %}
-        , {{ dbt_utils.star(from=ref('stg_iterable__event_extension'), except=exclude_fields, relation_alias="event_webhook") }}
+        , {{ dbt_utils.star(from=ref('stg_iterable__event_webhook'), except=exclude_fields, relation_alias="event_webhook") }}
         {% endif %}
 
         ,

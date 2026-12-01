@@ -5,7 +5,7 @@
 with base as (
 
     select * 
-    from {{ ref('stg_iterable__event_extension_tmp') }}
+    from {{ ref('stg_iterable__event_webhook_tmp') }}
 
 ),
 
@@ -20,7 +20,7 @@ fields as (
         */
         {{
             fivetran_utils.fill_staging_columns(
-                source_columns=adapter.get_columns_in_relation(ref('stg_iterable__event_extension_tmp')),
+                source_columns=adapter.get_columns_in_relation(ref('stg_iterable__event_webhook_tmp')),
                 staging_columns=get_event_webhook_columns()
             )
         }}
