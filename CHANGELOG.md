@@ -2,7 +2,7 @@
 
 [PR #95](https://github.com/fivetran/dbt_iterable/pull/95) includes the following updates:
 
-## Schema/Data Change
+## Schema/Data Change (--full-refresh required after upgrading)
 **2 total changes • 2 possible breaking changes**
 
 | Data Model(s) | Change type | Old | New | Notes |
@@ -12,6 +12,7 @@
 
 ## Feature Update
 - **Adds the `iterable__using_event_webhook` variable**: Controls whether the package reads event properties from `EVENT_WEBHOOK` or `EVENT_EXTENSION`. The default is `true`, which reads from `EVENT_WEBHOOK`. Set it to `false` to read from `EVENT_EXTENSION` instead. Dynamically enabled in Quickstart.
+  - To turn off event properties, you now need to set both `iterable__using_event_extension` and `iterable__using_event_webhook` to `false`. Setting only `iterable__using_event_extension` to `false` no longer turns them off.
 - **Adds the `iterable_event_webhook_pass_through_columns` variable**: Replaces `iterable_event_extension_pass_through_columns` for bringing additional event property fields into `iterable__events`. It applies to whichever table the package reads.
   - `iterable_event_extension_pass_through_columns` still works when `iterable_event_webhook_pass_through_columns` isn't set, so you don't need to change your configuration.
   - Quickstart now uses `iterable_event_webhook_pass_through_columns`.
