@@ -6,19 +6,19 @@ schema_data_changes:
     - '`stg_iterable__event_webhook`'
     - '`stg_iterable__event_webhook_tmp`'
     change_type: Changed model name and source table
-    old: '`stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`, which read
-      from `EVENT_EXTENSION`'
-    new: '`stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp`, which read
-      from `EVENT_WEBHOOK` by default'
+    old: '`stg_iterable__event_extension` and `stg_iterable__event_extension_tmp`,
+      which read from `EVENT_EXTENSION`'
+    new: '`stg_iterable__event_webhook` and `stg_iterable__event_webhook_tmp`, which
+      read from `EVENT_WEBHOOK` by default'
     is_breaking: true
     notes: Renames the staging models to match the new source table. The old `stg_iterable__event_extension`
-      and `stg_iterable__event_extension_tmp` objects stay in your warehouse but stop updating.
-      Update any references to them, and drop them when you no longer need them. Fivetran
-      replaces the `EVENT_EXTENSION` source table with `EVENT_WEBHOOK` on November 30, 2026.
-      The schema is the same; only the table name changes. `EVENT_EXTENSION` stops updating
-      on that date, and its existing data stays in your destination. If your connection doesn't
-      sync `EVENT_WEBHOOK` yet, set `iterable__using_event_webhook` to `false` to keep reading
-      from `EVENT_EXTENSION`.
+      and `stg_iterable__event_extension_tmp` objects stay in your warehouse but stop
+      updating. Update any references to them, and drop them when you no longer need
+      them. Fivetran replaces the `EVENT_EXTENSION` source table with `EVENT_WEBHOOK`
+      on November 30, 2026. The schema is the same; only the table name changes. `EVENT_EXTENSION`
+      stops updating on that date, and its existing data stays in your destination.
+      If your connection doesn't sync `EVENT_WEBHOOK` yet, set `iterable__using_event_webhook`
+      to `false` to keep reading from `EVENT_EXTENSION`.
   - models:
     - '`iterable__events`'
     - '`iterable__users`'
@@ -37,22 +37,25 @@ schema_data_changes:
     new: New `_fivetran_id` values
     is_breaking: true
     notes: On November 30, 2026, Fivetran replaces the `EVENT`, `USER_HISTORY`, `USER_DEVICE`,
-      `USER_UNSUBSCRIBED_CHANNEL`, `USER_UNSUBSCRIBED_MESSAGE_TYPE`, `LIST_USER`, and `LIST_USER_HISTORY`
-      source tables with new versions that have different `_fivetran_id` values. This is a
-      connector change, not a package change. Fields built from `_fivetran_id`, such as `event_id`,
-      `unique_event_id`, `_fivetran_user_id`, `unique_user_key`, and the surrogate keys built
-      from them, have new values after the connector change. If you store or join on these
-      values outside the package, update those references.
+      `USER_UNSUBSCRIBED_CHANNEL`, `USER_UNSUBSCRIBED_MESSAGE_TYPE`, `LIST_USER`,
+      and `LIST_USER_HISTORY` source tables with new versions that have different
+      `_fivetran_id` values. This is a connector change, not a package change. Fields
+      built from `_fivetran_id`, such as `event_id`, `unique_event_id`, `_fivetran_user_id`,
+      `unique_user_key`, and the surrogate keys built from them, have new values after
+      the connector change. If you store or join on these values outside the package,
+      update those references.
 new_features:
 - title: Adds the `iterable__using_event_webhook` variable
-  description: Controls whether the package reads event properties from `EVENT_WEBHOOK` or
-    `EVENT_EXTENSION`. The default is `true`, which reads from `EVENT_WEBHOOK`. Set it to
-    `false` to read from `EVENT_EXTENSION` instead. Dynamically enabled in Quickstart.
+  description: Controls whether the package reads event properties from `EVENT_WEBHOOK`
+    or `EVENT_EXTENSION`. The default is `true`, which reads from `EVENT_WEBHOOK`.
+    Set it to `false` to read from `EVENT_EXTENSION` instead. Dynamically enabled
+    in Quickstart.
 - title: Adds the `iterable_event_webhook_pass_through_columns` variable
-  description: Replaces `iterable_event_extension_pass_through_columns` for bringing additional
-    event property fields into `iterable__events`. It applies to whichever table the package
-    reads.
+  description: Replaces `iterable_event_extension_pass_through_columns` for bringing
+    additional event property fields into `iterable__events`. It applies to whichever
+    table the package reads.
   details:
   - '`iterable_event_extension_pass_through_columns` still works when `iterable_event_webhook_pass_through_columns`
     isn''t set, so you don''t need to change your configuration.'
   - Quickstart now uses `iterable_event_webhook_pass_through_columns`.
+date: '2026-12-01'
