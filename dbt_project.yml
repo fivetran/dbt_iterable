@@ -1,6 +1,6 @@
 name: 'iterable'
 
-version: '1.8.0'
+version: '1.9.0'
 config-version: 2
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
@@ -8,7 +8,7 @@ models:
     +materialized: table
     +schema: iterable
     intermediate:
-      +materialized: view
+      +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
       +schema: int_iterable
       int_iterable__list_user_history:
         +materialized: table
@@ -16,13 +16,13 @@ models:
       +materialized: table
       +schema: stg_iterable
       stg_iterable__event_webhook:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
       stg_iterable__event:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
       stg_iterable__user_history:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 vars:
   iterable:
     campaign_history: "{{ source('iterable', 'campaign_history') }}"
