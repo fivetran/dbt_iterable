@@ -1,6 +1,6 @@
 {{
     config(
-        materialized='incremental',
+        materialized='table' if target.type == 'lakecompute' else 'incremental',
         unique_key='event_id',
         incremental_strategy = 'merge',
         file_format = 'delta',

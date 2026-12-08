@@ -1,5 +1,5 @@
 {{ config(
-        materialized='incremental',
+        materialized='table' if target.type == 'lakecompute' else 'incremental',
         unique_key=['unique_event_id'],
         incremental_strategy='insert_overwrite' if target.type in ('bigquery', 'spark', 'databricks') else 'delete+insert',
         partition_by={"field": "created_on", "data_type": "date"} if target.type not in ('spark', 'databricks', 'duckdb') else ['created_on'],
