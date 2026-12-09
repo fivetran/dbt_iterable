@@ -10,16 +10,12 @@ bug_fixes:
     changed. Since the October 13, 2025 connector update, new rows have a null `email_list_ids`,
     so the comparison returned null and every new row was dropped. Users created after
     that date did not appear at all, and existing users kept the name, email, and
-    `updated_at` from their last record before the change.'
-  - The model now keeps rows where `email_list_ids` is null and sets the value to
-    `[]` so they pass through `int_iterable__list_user_unnest`. List membership for
-    these rows comes from `LIST_USER`, which `iterable__users` and `iterable__list_user_history`
-    already use first. Rows with a populated `email_list_ids` are handled as before.
+    `updated_at` from their last record before the change. The model now keeps rows where `email_list_ids` is null.'
+  - On BigQuery, `json_to_string` now returns null instead of the string `'null'`
+    for JSON nulls, so these rows are kept there too. This also applies to `trigger_event_names`
+    in `iterable__journeys`.
   - A full refresh is not required. The next incremental run picks up the missing
     rows.
-under_the_hood:
-- description: Updates the installation version range in the README to `[">=1.8.0",
-    "<1.9.0"]`.
 contributors:
 - github_handle: porkedchop
   pr_number: 92
