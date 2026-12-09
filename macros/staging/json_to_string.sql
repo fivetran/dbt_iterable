@@ -17,7 +17,8 @@
     {%- endfor -%}
 
     {%- if ns.column_type == 'json' -%}
-        to_json_string({{ column }})
+        {#- to_json_string() returns the string 'null' for a JSON null, so convert it back to a SQL null -#}
+        nullif(to_json_string({{ column }}), 'null')
     {%- else -%}
         cast({{ column }} as {{ dbt.type_string() }})
     {%- endif -%}
